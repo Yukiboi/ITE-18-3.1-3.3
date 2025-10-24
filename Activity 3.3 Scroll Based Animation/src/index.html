@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll Based Animation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas class="webgl"></canvas>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#secret">Secret</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero" class="section hero fade-in">
+    <h1 class="hero-title">This is a test portfolio</h1>
+    <p class="hero-subtitle">Scroll down for more.</p>
+  </section>
+
+  <section id="about" class="section about fade-in">
+    <div class="content-card">
+      <h2>About Me</h2>
+      <p>Hello! im Neil Angelo Dompor. <br> i like making cool stuff</p>
+    </div>
+  </section>
+
+  <section id="portfolio" class="section portfolio fade-in">
+    <div class="content-card">
+      <h2>Projects</h2>
+      <p>Some repos on my <a href="https://github.com/Yukiboi">Github</a></p>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact fade-in">
+    <div class="content-card">
+      <h2>Contact</h2>
+      <p>Email me at <a href="mailto:neilangelodompor@gmail.com">neilangelodompor@gmail.com</a></p>
+    </div>
+  </section>
+
+  <section id="secret" class="section contact fade-in">
+    <div class="content-card">
+      <h2>Secret Facebook 3D Printing Service</h2>
+      <p> See you around the <a href="https://www.facebook.com/profile.php?id=61579963883799">neighborhood</a>, Comissions open!</p>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <p>Very Handsome Developer: Neil Angelo A. Dompor</p>
+  </footer>
+
+  <script type="module" src="./script.js"></script>
+  <script>
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2 };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+
+  <script>
+    document.querySelectorAll('.navbar a').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.navbar a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+        const sectionTop = section.offsetTop - 200;
+        if (scrollY >= sectionTop) current = section.getAttribute('id');
+        });
+
+        navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+        });
+    });
+    </script>
+
+</body>
+</html>
